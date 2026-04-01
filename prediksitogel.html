@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>PREDIKSI TOGEL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background: url('bg.jpg') no-repeat center/cover;
+  height: 100vh;
+  color: white;
+  text-align: center;
+  padding-top: 50px;
+  overflow-y: auto;
+  position: relative;
+  font-weight: 700;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: -1;
+}
+
+.container {
+  max-width: 400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  width: 200px;
+  display: block;
+  margin: 0 auto 20px;
+  filter: brightness(120%) contrast(130%) drop-shadow(0 0 10px #00aaff) drop-shadow(0 0 20px #00aaff);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  0% { filter: brightness(120%) contrast(130%) drop-shadow(0 0 10px #00aaff); }
+  100% { filter: brightness(130%) contrast(140%) drop-shadow(0 0 25px #00aaff); }
+}
+
+h2 {
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+}
+
+.btn {
+  display: inline-block;
+  width: 260px;
+  margin: 10px auto;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.btn:hover {
+  background: #00aaff;
+  box-shadow: 0 0 15px #00aaff;
+}
+
+.box {
+  width: 260px;
+  margin: 10px auto;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.3s, box-shadow 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.box:hover {
+  box-shadow: 0 0 15px #00aaff;
+}
+
+.prediksi-area {
+  max-width: 340px;
+  margin: 30px auto 0;
+  background: #222;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #00aaff;
+  min-height: 250px;
+  font-size: 1rem;
+  color: #00aaff;
+  text-align: center; /* supaya gambar dan teks rata tengah */
+  transition: all 0.4s ease;
+  user-select: text;
+  line-height: 1.5;
+}
+
+.prediksi-area p, .prediksi-area li {
+  margin: 10px 0 0 0;
+}
+
+.prediksi-area img {
+  max-width: 100%;
+  margin-top: 0; /* agar teks muncul di bawah */
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.prediksi-area.show {
+  animation: fadeScale 0.4s ease forwards;
+}
+
+@keyframes fadeScale {
+  0% {opacity: 0; transform: scale(0.8);}
+  100% {opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <img src="logo.png" alt="Logo MELAWAI4D" class="logo">
+
+  <h2>PREDIKSI TOGEL HARI INI</h2>
+
+  <a href="https://melawaisetia.com" class="btn">DAFTAR DAN LOGIN</a>
+  <a href="https://rumahmelawai.info" class="btn">INFO SEPUTAR BOLA</a>
+
+  <!-- SYDNEY POOLS -->
+  <div class="box" style="background:#00bfff; color:white;" 
+       onclick="showPrediksi(
+        'ANGKA MAIN : 3 2 4 5<br>COLOK BEBAS : 2 / 5<br>ANGKA PANAS : 23 75 43<br>SHIO : ULAR<br><br><b>TOP 2D</b><br>01 13 25<br>37 49 61<br>73 85 97',
+        'sydney.png',
+        '#00e0ff'
+       )">
+    SYDNEY POOLS
+  </div>
+
+  <!-- SINGAPORE POOLS -->
+  <div class="box" style="background:#ffbb00; color:white;" 
+       onclick="showPrediksi(
+        'ANGKA MAIN : 8 2 4 6<br>COLOK BEBAS : 4 / 8<br>ANGKA PANAS : 42 68 24<br>SHIO : KERBAUR<br><br><b>TOP 2D</b><br>02 14 26<br>38 50 62<br>74 86 98',
+        'singapore.png',
+        '#ffbb00'
+       )">
+    SINGAPORE POOLS
+  </div>
+
+  <!-- HONGKONG POOLS -->
+  <div class="box" style="background:#ff4d4d; color:white;" 
+       onclick="showPrediksi(
+        'ANGKA MAIN : 3 9 4 0<br>COLOK BEBAS : 4 / 9<br>ANGKA PANAS : 54 90 38<br>SHIO : TIKUS<br><br><b>TOP 2D</b><br>06 18 30<br>42 54 66<br>78 90 28',
+        'hongkong.png',
+        '#ff4d4d'
+       )">
+    HONGKONG POOLS
+  </div>
+
+  <div class="box" style="background:#ff33aa; color:white; font-size:1.1rem;" onclick="showPromo()">PROMO</div>
+
+  <div id="prediksi-area" class="prediksi-area">
+    MAINKAN SEKARANG JUGA !!!
+  </div>
+
+</div>
+
+<script>
+function showPrediksi(text, imgSrc, color) {
+  const area = document.getElementById('prediksi-area');
+  area.classList.remove('show');
+  area.style.opacity = 0;
+
+  setTimeout(() => {
+    // gambar dulu, teks di bawah
+    area.innerHTML = (imgSrc ? `<img src="${imgSrc}" alt="Prediksi">` : '') + `<p style="color:${color}; margin-top:10px;">${text}</p>`;
+    area.classList.add('show');
+  }, 200);
+}
+
+function showPromo() {
+  const area = document.getElementById('prediksi-area');
+  area.classList.remove('show');
+  area.style.opacity = 0;
+
+  const promoText = `
+    <img src="promo.png" alt="Promo MELAWAI4D">
+    <p style="color:#ff33aa; font-weight:700;">SPESIAL PROMO MELAWAI4D</p>
+    <ul>
+      <li> Bonus Deposit 10% up to 300.000 ini hanya berlaku untuk setiap member baru</li>
+      <li> Bonus Deposit Harian (Dapat Diklaim Setiap Hari)</li>
+      <li> Bonus Rollingan Slotgame 0.5%</li>
+      <li> Bonus Cashback 15% Tembak Ikan & Live Game (Bonus Diberikan Dengan Nominal Kekalahan Sebesar Rp 250.000)</li>
+      <li> Bonus Cashback Sportbook 5%</li>
+      <li> Bonus Referral Togel 1%</li>
+      <li> Bonus Referral Slot & Casino 0.1%</li>
+    </ul>
+  `;
+
+  setTimeout(() => {
+    area.innerHTML = promoText;
+    area.classList.add('show');
+  }, 200);
+}
+</script>
+
+</body>
+</html>
